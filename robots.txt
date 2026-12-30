@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exiplus.co.uk/sitemap.xml

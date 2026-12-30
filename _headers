@@ -1,0 +1,38 @@
+# Cloudflare Pages response headers. If the tutor Worker or the Supabase project
+# ever moves, update the addresses in connect-src or the tutor/login will be blocked.
+# The tutor runs at tutor.exiplus.co.uk. The old workers.dev address is kept for now and can be removed later.
+# static.cloudflareinsights.com and cloudflareinsights.com are for Cloudflare Web Analytics.
+# frame-ancestors 'self' / SAMEORIGIN: only Exiplus's own pages may show it in a frame (the "Try one" box on the topic pages).
+# manifest-src and worker-src allow the installable-app files (manifest.webmanifest and sw.js), from this site only.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://uvthqnpuwaoqvmwgacnq.supabase.co wss://uvthqnpuwaoqvmwgacnq.supabase.co https://tutor.exiplus.co.uk https://exiplus-tutor.fergusbusiness97-1ea.workers.dev; manifest-src 'self'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Installable app. sw.js must never be cached, so a new upload reaches installed apps on their next check.
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+/offline.html
+  Cache-Control: no-cache
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+# The one-page A4 sheet for teachers (built by make-sheet-pdf.js). Rebuilt with the topic pages, so cached for a day only.
+/what-comes-up/what-comes-up-higher-maths-2022-2026.pdf
+  Content-Type: application/pdf
+  Cache-Control: public, max-age=86400

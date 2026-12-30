@@ -1,0 +1,8 @@
+Fonts in this folder are served from exiplus.co.uk instead of Google Fonts.
+
+Instrument Sans Copyright The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+Inter           Copyright The Inter Project Authors (https://github.com/rsms/inter)
+STIX Two Text   Copyright The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)
+
+All three are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+The files are the latin, latin-ext and greek subsets as published by Google Fonts.

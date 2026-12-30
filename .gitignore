@@ -1,0 +1,14 @@
+# Secrets and local settings
+.env
+.env.*
+.dev.vars
+*.pem
+
+# Tools
+node_modules
+.wrangler
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
